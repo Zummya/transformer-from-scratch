@@ -65,7 +65,7 @@ class MultiHeadAttention(nn.Module):
     concatenates and re-projects the results.
     """
 
-    def __init__(self, d_model: int, num_heads: int, dropout: float = 0.1):
+    def __init__(self, d_model: int, num_heads: int, dropout: float = 0.1, rope=None):
         super().__init__()
         assert d_model % num_heads == 0, (
             f"d_model ({d_model}) must be divisible by num_heads ({num_heads})"
@@ -74,7 +74,8 @@ class MultiHeadAttention(nn.Module):
         self.d_model = d_model
         self.num_heads = num_heads
         self.d_head = d_model // num_heads  # dimension of each head
-
+        self.rope = rope  # optional rotary positional embeddings
+        
         # The four projection matrices from the paper (W_q, W_k, W_v, W_o).
         # Note: each projects d_model -> d_model, NOT d_model -> d_head.
         # More on why below!
@@ -112,6 +113,9 @@ class MultiHeadAttention(nn.Module):
         K = K.view(batch_size, -1, self.num_heads, self.d_head).transpose(1, 2)
         V = V.view(batch_size, -1, self.num_heads, self.d_head).transpose(1, 2)
 
+        if self.rope is not None:
+            Q = self.rope(Q)
+            K = self.rope(K)
         # 3. Core attention (from Step 2)
         # Runs all heads in parallel: the num_heads dim acts like an extra batch dim.
         attn_output, attn_weights = self.attention(Q, K, V, mask=mask)
@@ -142,6 +146,7 @@ class GroupedQueryAttention(nn.Module):
         num_heads: int,
         num_kv_heads: int,
         dropout: float = 0.1,
+        rope=None
     ):
         super().__init__()
         assert d_model % num_heads == 0, (
@@ -156,7 +161,7 @@ class GroupedQueryAttention(nn.Module):
         self.num_kv_heads = num_kv_heads
         self.d_head = d_model // num_heads
         self.num_queries_per_kv = num_heads // num_kv_heads  # group size
-
+        self.rope = rope
         # Q still projects to full d_model (all query heads).
         self.W_q = nn.Linear(d_model, d_model, bias=False)
 
@@ -215,6 +220,10 @@ class GroupedQueryAttention(nn.Module):
         # 3. Expand KV heads to match Q heads
         K = self._repeat_kv(K)  # (B, num_heads, S_k, d_head)
         V = self._repeat_kv(V)
+        
+        if self.rope is not None:
+            Q = self.rope(Q)
+            K = self.rope(K)
 
         # 4. Core attention (identical to MHA from here)
         attn_output, attn_weights = self.attention(Q, K, V, mask=mask)
