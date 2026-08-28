@@ -70,120 +70,155 @@ class SinusoidalPositionalEncoding(nn.Module):
         return self.dropout(x)
 
 
+# class RotaryPositionalEmbedding(nn.Module):
+#     """
+#     Rotary Position Embedding (RoPE) from 'RoFormer'.
+
+#     Instead of adding positional signals to embeddings, RoPE rotates
+#     the Query and Key vectors inside each attention layer by an angle
+#     proportional to their absolute position. The dot product Q^T K then
+#     naturally encodes relative position.
+
+#     Applied inside the attention forward pass, to Q and K only (not V),
+#     after the head-split reshape.
+#     """
+#     def __init__(self, d_head: int, max_seq_len: int = 5000, base: int = 10000):
+#         """
+#         Args:
+#             d_head:      dimension of each attention head (d_model // num_heads)
+#             max_seq_len: maximum sequence length to precompute cache for
+#             base:        frequency base, 10000 in the original RoPE paper.
+#                          Some models (e.g. LLaMA-3) use larger values like
+#                          500000 to extend context length.
+#         """
+#         super().__init__()
+#         self.d_head = d_head
+
+#         # Compute inverse frequencies, one per pair of dimensions.
+#         # Shape: (d_head // 2,)
+#         # theta_i = 1 / base^(2i / d_head) for i in 0, 1, ..., d_head//2 - 1
+#         # Same log-space trick as sinusoidal PE for numerical stability.
+#         inv_freq = 1.0 / (
+#             base ** (torch.arange(0, d_head, 2).float() / d_head)
+#         )
+
+#         # We register inv_freq as a buffer so it moves to the right device
+#         # automatically, but is not a learned parameter.
+#         self.register_buffer("inv_freq", inv_freq)
+
+#         # Precompute and cache cos/sin for all positions up to max_seq_len.
+#         # This avoids recomputing them on every forward pass.
+#         self._build_cache(max_seq_len)
+
+#     def _build_cache(self, max_seq_len: int):
+#         """
+#         Precompute cos and sin tables up to max_seq_len.
+
+#         cos/sin shape: (1, 1, max_seq_len, d_head)
+#         The (1, 1, ...) leading dims broadcast over (Batch, num_heads, ...).
+#         """
+#         # positions: (max_seq_len,)
+#         t = torch.arange(max_seq_len, device=self.inv_freq.device).float()
+
+#         # Outer product: each position times each frequency.
+#         # (max_seq_len,) outer (d_head//2,) -> (max_seq_len, d_head//2)
+#         freqs = torch.outer(t, self.inv_freq)
+
+#         # Each position's angle vector has d_head//2 values.
+#         # We need d_head values to cover all dimensions, so we concatenate
+#         # freqs with itself: (max_seq_len, d_head//2) -> (max_seq_len, d_head)
+#         # This means dim 0 and dim 1 get the same frequency, dim 2 and dim 3
+#         # get the same frequency, etc. That's exactly what the rotation needs.
+#         emb = torch.cat([freqs, freqs], dim=-1)
+
+#         # Add (1, 1, ...) batch and head dims for broadcasting.
+#         # Final shape: (1, 1, max_seq_len, d_head)
+#         self.register_buffer("cos_cache", emb.cos().unsqueeze(0).unsqueeze(0))
+#         self.register_buffer("sin_cache", emb.sin().unsqueeze(0).unsqueeze(0))
+#     def _rotate_half(self, x: torch.Tensor) -> torch.Tensor:
+#         """
+#         Rotate the input vector by 90 degrees within each consecutive pair.
+
+#         For x = [q0, q1, q2, q3, q4, q5, ...]
+#         Returns  [-q_{d/2}, ..., -q_{d-1}, q0, ..., q_{d/2 - 1}]
+
+#         This is the 90-degree rotation that, when combined with cos/sin
+#         scaling, implements the full 2D rotation for each pair.
+
+#         Args:
+#             x: (..., d_head)
+#         Returns:
+#             (..., d_head)
+#         """
+#         # Split into first and second halves along the last dimension.
+#         # x1: (..., d_head//2) contains dims [q0, q1, ..., q_{d/2-1}]
+#         # x2: (..., d_head//2) contains dims [q_{d/2}, ..., q_{d-1}]
+#         x1 = x[..., : self.d_head // 2]
+#         x2 = x[..., self.d_head // 2 :]
+#         return torch.cat([-x2, x1], dim=-1)
+
+#     def forward(self, x: torch.Tensor, seq_len: int = None) -> torch.Tensor:
+#         """
+#         Apply rotary position embedding to Q or K.
+
+#         Call this separately for Q and for K inside the attention forward pass,
+#         before the attention score computation. Do NOT apply to V.
+
+#         Args:
+#             x:       (Batch, num_heads, SeqLen, d_head)
+#             seq_len: actual sequence length. If None, inferred from x.size(2).
+
+#         Returns:
+#             Rotated tensor of same shape (Batch, num_heads, SeqLen, d_head).
+#         """
+#         if seq_len is None:
+#             seq_len = x.size(2)
+
+#         # Slice the precomputed cache to the actual sequence length.
+#         # cos/sin shape: (1, 1, seq_len, d_head) -> broadcasts over (B, num_heads)
+#         cos = self.cos_cache[:, :, :seq_len, :]
+#         sin = self.sin_cache[:, :, :seq_len, :]
+
+#         # Apply the rotation:
+#         # x * cos  ->  scales original vector by cos
+#         # rotate_half(x) * sin  ->  scales 90-degree-rotated vector by sin
+#         # Sum implements the full 2D rotation for all pairs simultaneously.
+#         return (x * cos) + (self._rotate_half(x) * sin)
+
 class RotaryPositionalEmbedding(nn.Module):
-    """
-    Rotary Position Embedding (RoPE) from 'RoFormer'.
-
-    Instead of adding positional signals to embeddings, RoPE rotates
-    the Query and Key vectors inside each attention layer by an angle
-    proportional to their absolute position. The dot product Q^T K then
-    naturally encodes relative position.
-
-    Applied inside the attention forward pass, to Q and K only (not V),
-    after the head-split reshape.
-    """
     def __init__(self, d_head: int, max_seq_len: int = 5000, base: int = 10000):
-        """
-        Args:
-            d_head:      dimension of each attention head (d_model // num_heads)
-            max_seq_len: maximum sequence length to precompute cache for
-            base:        frequency base, 10000 in the original RoPE paper.
-                         Some models (e.g. LLaMA-3) use larger values like
-                         500000 to extend context length.
-        """
         super().__init__()
+
         self.d_head = d_head
 
-        # Compute inverse frequencies, one per pair of dimensions.
-        # Shape: (d_head // 2,)
-        # theta_i = 1 / base^(2i / d_head) for i in 0, 1, ..., d_head//2 - 1
-        # Same log-space trick as sinusoidal PE for numerical stability.
         inv_freq = 1.0 / (
             base ** (torch.arange(0, d_head, 2).float() / d_head)
         )
 
-        # We register inv_freq as a buffer so it moves to the right device
-        # automatically, but is not a learned parameter.
         self.register_buffer("inv_freq", inv_freq)
 
-        # Precompute and cache cos/sin for all positions up to max_seq_len.
-        # This avoids recomputing them on every forward pass.
-        self._build_cache(max_seq_len)
+        t = torch.arange(max_seq_len, device=inv_freq.device).float()
+        freqs = torch.outer(t, inv_freq)
 
-    def _build_cache(self, max_seq_len: int):
-        """
-        Precompute cos and sin tables up to max_seq_len.
+        self.register_buffer("cos_cache", freqs.cos())
+        self.register_buffer("sin_cache", freqs.sin())
 
-        cos/sin shape: (1, 1, max_seq_len, d_head)
-        The (1, 1, ...) leading dims broadcast over (Batch, num_heads, ...).
-        """
-        # positions: (max_seq_len,)
-        t = torch.arange(max_seq_len, device=self.inv_freq.device).float()
+    def _rotate_half(self, x):
+        x1 = x[..., 0::2]
+        x2 = x[..., 1::2]
 
-        # Outer product: each position times each frequency.
-        # (max_seq_len,) outer (d_head//2,) -> (max_seq_len, d_head//2)
-        freqs = torch.outer(t, self.inv_freq)
+        return torch.stack((-x2, x1), dim=-1).flatten(-2)
 
-        # Each position's angle vector has d_head//2 values.
-        # We need d_head values to cover all dimensions, so we concatenate
-        # freqs with itself: (max_seq_len, d_head//2) -> (max_seq_len, d_head)
-        # This means dim 0 and dim 1 get the same frequency, dim 2 and dim 3
-        # get the same frequency, etc. That's exactly what the rotation needs.
-        emb = torch.cat([freqs, freqs], dim=-1)
+    def forward(self, x):
+        seq_len = x.size(2)
 
-        # Add (1, 1, ...) batch and head dims for broadcasting.
-        # Final shape: (1, 1, max_seq_len, d_head)
-        self.register_buffer("cos_cache", emb.cos().unsqueeze(0).unsqueeze(0))
-        self.register_buffer("sin_cache", emb.sin().unsqueeze(0).unsqueeze(0))
-    def _rotate_half(self, x: torch.Tensor) -> torch.Tensor:
-        """
-        Rotate the input vector by 90 degrees within each consecutive pair.
+        cos = self.cos_cache[:seq_len]
+        sin = self.sin_cache[:seq_len]
 
-        For x = [q0, q1, q2, q3, q4, q5, ...]
-        Returns  [-q_{d/2}, ..., -q_{d-1}, q0, ..., q_{d/2 - 1}]
+        cos = cos.repeat_interleave(2, dim=-1)
+        sin = sin.repeat_interleave(2, dim=-1)
 
-        This is the 90-degree rotation that, when combined with cos/sin
-        scaling, implements the full 2D rotation for each pair.
-
-        Args:
-            x: (..., d_head)
-        Returns:
-            (..., d_head)
-        """
-        # Split into first and second halves along the last dimension.
-        # x1: (..., d_head//2) contains dims [q0, q1, ..., q_{d/2-1}]
-        # x2: (..., d_head//2) contains dims [q_{d/2}, ..., q_{d-1}]
-        x1 = x[..., : self.d_head // 2]
-        x2 = x[..., self.d_head // 2 :]
-        return torch.cat([-x2, x1], dim=-1)
-
-    def forward(self, x: torch.Tensor, seq_len: int = None) -> torch.Tensor:
-        """
-        Apply rotary position embedding to Q or K.
-
-        Call this separately for Q and for K inside the attention forward pass,
-        before the attention score computation. Do NOT apply to V.
-
-        Args:
-            x:       (Batch, num_heads, SeqLen, d_head)
-            seq_len: actual sequence length. If None, inferred from x.size(2).
-
-        Returns:
-            Rotated tensor of same shape (Batch, num_heads, SeqLen, d_head).
-        """
-        if seq_len is None:
-            seq_len = x.size(2)
-
-        # Slice the precomputed cache to the actual sequence length.
-        # cos/sin shape: (1, 1, seq_len, d_head) -> broadcasts over (B, num_heads)
-        cos = self.cos_cache[:, :, :seq_len, :]
-        sin = self.sin_cache[:, :, :seq_len, :]
-
-        # Apply the rotation:
-        # x * cos  ->  scales original vector by cos
-        # rotate_half(x) * sin  ->  scales 90-degree-rotated vector by sin
-        # Sum implements the full 2D rotation for all pairs simultaneously.
-        return (x * cos) + (self._rotate_half(x) * sin)
+        return x * cos + self._rotate_half(x) * sin
     
 if __name__ == "__main__":
     torch.manual_seed(0)
