@@ -1,0 +1,369 @@
+============================================================
+TRAINING CONFIGURATION: C1
+============================================================
+Device: cuda
+Split: 4000 train / 500 val / 500 test
+Chunking dataset into aligned 192-byte slices...
+Chunked split sizes: 13714 train / 1626 val / 1667 test
+Tokenizer loaded from ../tokenizers_v4/src_tokenizer_vocab1000.json, vocab size: 1000
+Tokenizer loaded from ../tokenizers_v4/tgt_tokenizer_vocab1000.json, vocab size: 1000
+Loaded 13714 encoded examples from cache: ../tokenizers_v4/dataset_train_v1000_len256.pkl
+Loaded 1626 encoded examples from cache: ../tokenizers_v4/dataset_val_v1000_len256.pkl
+Loaded 1667 encoded examples from cache: ../tokenizers_v4/dataset_test_v1000_len256.pkl
+Model parameters: 8,129,536
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.
+wandb: Currently logged in as: m-sami-pune (m-sami-pune-vellore-institute-of-technology) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run rb35d2jk
+wandb: Tracking run with wandb version 0.29.0
+wandb: Run data is saved locally in /home/trisanu2/ANLP_sami/assignment1/src2/wandb/run-20260902_214459-rb35d2jk
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run C1_v5
+wandb: ⭐️ View project at https://wandb.ai/m-sami-pune-vellore-institute-of-technology/anlp-assignment1
+wandb: 🚀 View run at https://wandb.ai/m-sami-pune-vellore-institute-of-technology/anlp-assignment1/runs/rb35d2jk
+Epoch 1/80 [14.0s] | train_loss=6.2458 train_acc=0.0306 | val_loss=5.2017 val_acc=0.0863 val_bit_acc=0.6099 val_seq_acc=0.0000 val_bleu=0.08 val_rougeL=0.1195 val_lev=129.88
+  -> new best val_loss 5.2017, checkpoint saved
+Epoch 2/80 [12.9s] | train_loss=5.1475 train_acc=0.1018 | val_loss=4.5306 val_acc=0.1202 val_bit_acc=0.6326 val_seq_acc=0.0000 val_bleu=0.26 val_rougeL=0.1196 val_lev=128.94
+  -> new best val_loss 4.5306, checkpoint saved
+Epoch 3/80 [12.7s] | train_loss=4.7803 train_acc=0.1461 | val_loss=4.1269 val_acc=0.1863 val_bit_acc=0.6501 val_seq_acc=0.0000 val_bleu=0.32 val_rougeL=0.1263 val_lev=134.62
+  -> new best val_loss 4.1269, checkpoint saved
+Epoch 4/80 [13.2s] | train_loss=4.5022 train_acc=0.2007 | val_loss=3.8793 val_acc=0.2289 val_bit_acc=0.6554 val_seq_acc=0.0000 val_bleu=0.54 val_rougeL=0.1289 val_lev=143.54
+  -> new best val_loss 3.8793, checkpoint saved
+Epoch 5/80 [12.8s] | train_loss=4.3180 train_acc=0.2362 | val_loss=3.7139 val_acc=0.2567 val_bit_acc=0.6587 val_seq_acc=0.0000 val_bleu=0.81 val_rougeL=0.1560 val_lev=134.50
+  -> new best val_loss 3.7139, checkpoint saved
+Epoch 6/80 [12.7s] | train_loss=4.1384 train_acc=0.2701 | val_loss=3.4398 val_acc=0.3033 val_bit_acc=0.6627 val_seq_acc=0.0000 val_bleu=0.88 val_rougeL=0.1928 val_lev=128.84
+  -> new best val_loss 3.4398, checkpoint saved
+Epoch 7/80 [13.2s] | train_loss=3.8149 train_acc=0.3298 | val_loss=2.9301 val_acc=0.3805 val_bit_acc=0.6707 val_seq_acc=0.0000 val_bleu=1.35 val_rougeL=0.2520 val_lev=113.92
+  -> new best val_loss 2.9301, checkpoint saved
+Epoch 8/80 [13.1s] | train_loss=3.3386 train_acc=0.4228 | val_loss=2.2160 val_acc=0.5050 val_bit_acc=0.6887 val_seq_acc=0.0000 val_bleu=7.92 val_rougeL=0.3483 val_lev=98.20
+  -> new best val_loss 2.2160, checkpoint saved
+Epoch 9/80 [13.1s] | train_loss=3.0134 train_acc=0.4910 | val_loss=1.9491 val_acc=0.5494 val_bit_acc=0.6886 val_seq_acc=0.0000 val_bleu=10.25 val_rougeL=0.3824 val_lev=91.02
+  -> new best val_loss 1.9491, checkpoint saved
+Epoch 10/80 [13.0s] | train_loss=2.8106 train_acc=0.5363 | val_loss=1.8881 val_acc=0.5625 val_bit_acc=0.6874 val_seq_acc=0.0000 val_bleu=12.43 val_rougeL=0.4274 val_lev=83.02
+  -> new best val_loss 1.8881, checkpoint saved
+Epoch 11/80 [12.6s] | train_loss=2.6843 train_acc=0.5670 | val_loss=1.6546 val_acc=0.6089 val_bit_acc=0.7000 val_seq_acc=0.0000 val_bleu=18.08 val_rougeL=0.4633 val_lev=73.28
+  -> new best val_loss 1.6546, checkpoint saved
+Epoch 12/80 [13.0s] | train_loss=2.5816 train_acc=0.5916 | val_loss=1.5855 val_acc=0.6221 val_bit_acc=0.7111 val_seq_acc=0.0000 val_bleu=20.01 val_rougeL=0.4876 val_lev=62.88
+  -> new best val_loss 1.5855, checkpoint saved
+Epoch 13/80 [13.0s] | train_loss=2.5108 train_acc=0.6091 | val_loss=1.3268 val_acc=0.6754 val_bit_acc=0.7196 val_seq_acc=0.0000 val_bleu=21.84 val_rougeL=0.5092 val_lev=60.10
+  -> new best val_loss 1.3268, checkpoint saved
+Epoch 14/80 [13.2s] | train_loss=2.4411 train_acc=0.6263 | val_loss=1.2126 val_acc=0.7032 val_bit_acc=0.7148 val_seq_acc=0.0000 val_bleu=25.71 val_rougeL=0.5482 val_lev=54.56
+  -> new best val_loss 1.2126, checkpoint saved
+Epoch 15/80 [13.0s] | train_loss=2.3786 train_acc=0.6419 | val_loss=1.1978 val_acc=0.7057 val_bit_acc=0.7143 val_seq_acc=0.0000 val_bleu=25.88 val_rougeL=0.5469 val_lev=53.20
+  -> new best val_loss 1.1978, checkpoint saved
+Epoch 16/80 [12.8s] | train_loss=2.3254 train_acc=0.6559 | val_loss=1.1453 val_acc=0.7162 val_bit_acc=0.7339 val_seq_acc=0.0000 val_bleu=29.40 val_rougeL=0.5816 val_lev=48.08
+  -> new best val_loss 1.1453, checkpoint saved
+Epoch 17/80 [12.7s] | train_loss=2.2814 train_acc=0.6669 | val_loss=1.1773 val_acc=0.7105 val_bit_acc=0.7134 val_seq_acc=0.0000 val_bleu=29.53 val_rougeL=0.5800 val_lev=47.44
+  -> no improvement for 1/12 epochs
+Epoch 18/80 [12.9s] | train_loss=2.2269 train_acc=0.6814 | val_loss=1.0288 val_acc=0.7437 val_bit_acc=0.7238 val_seq_acc=0.0000 val_bleu=32.27 val_rougeL=0.6010 val_lev=43.78
+  -> new best val_loss 1.0288, checkpoint saved
+Epoch 19/80 [12.7s] | train_loss=2.1830 train_acc=0.6930 | val_loss=0.9195 val_acc=0.7685 val_bit_acc=0.7347 val_seq_acc=0.0000 val_bleu=34.70 val_rougeL=0.6225 val_lev=41.78
+  -> new best val_loss 0.9195, checkpoint saved
+Epoch 20/80 [13.1s] | train_loss=2.1369 train_acc=0.7048 | val_loss=0.9216 val_acc=0.7682 val_bit_acc=0.7236 val_seq_acc=0.0000 val_bleu=33.82 val_rougeL=0.6349 val_lev=38.94
+  -> no improvement for 1/12 epochs
+Epoch 21/80 [13.1s] | train_loss=2.0810 train_acc=0.7202 | val_loss=0.8711 val_acc=0.7806 val_bit_acc=0.7437 val_seq_acc=0.0000 val_bleu=41.50 val_rougeL=0.6637 val_lev=35.12
+  -> new best val_loss 0.8711, checkpoint saved
+Epoch 22/80 [12.8s] | train_loss=2.0471 train_acc=0.7292 | val_loss=0.7963 val_acc=0.7987 val_bit_acc=0.7388 val_seq_acc=0.0000 val_bleu=43.56 val_rougeL=0.6885 val_lev=31.36
+  -> new best val_loss 0.7963, checkpoint saved
+Epoch 23/80 [13.2s] | train_loss=2.0053 train_acc=0.7401 | val_loss=0.8768 val_acc=0.7794 val_bit_acc=0.7144 val_seq_acc=0.0000 val_bleu=42.56 val_rougeL=0.6864 val_lev=29.24
+  -> no improvement for 1/12 epochs
+Epoch 24/80 [12.6s] | train_loss=1.9633 train_acc=0.7523 | val_loss=0.7089 val_acc=0.8205 val_bit_acc=0.7464 val_seq_acc=0.0000 val_bleu=48.07 val_rougeL=0.7236 val_lev=27.40
+  -> new best val_loss 0.7089, checkpoint saved
+Epoch 25/80 [13.2s] | train_loss=1.9261 train_acc=0.7630 | val_loss=0.6634 val_acc=0.8324 val_bit_acc=0.7522 val_seq_acc=0.0000 val_bleu=51.61 val_rougeL=0.7364 val_lev=23.34
+  -> new best val_loss 0.6634, checkpoint saved
+Epoch 26/80 [12.9s] | train_loss=1.9038 train_acc=0.7694 | val_loss=0.6781 val_acc=0.8264 val_bit_acc=0.7440 val_seq_acc=0.0000 val_bleu=50.05 val_rougeL=0.7375 val_lev=23.60
+  -> no improvement for 1/12 epochs
+Epoch 27/80 [13.5s] | train_loss=1.8614 train_acc=0.7812 | val_loss=0.6599 val_acc=0.8339 val_bit_acc=0.7351 val_seq_acc=0.0000 val_bleu=53.93 val_rougeL=0.7574 val_lev=21.36
+  -> new best val_loss 0.6599, checkpoint saved
+Epoch 28/80 [13.2s] | train_loss=1.8308 train_acc=0.7902 | val_loss=0.5559 val_acc=0.8583 val_bit_acc=0.7595 val_seq_acc=0.0000 val_bleu=55.00 val_rougeL=0.7621 val_lev=19.58
+  -> new best val_loss 0.5559, checkpoint saved
+Epoch 29/80 [13.1s] | train_loss=1.7996 train_acc=0.7990 | val_loss=0.5583 val_acc=0.8579 val_bit_acc=0.7553 val_seq_acc=0.0000 val_bleu=58.96 val_rougeL=0.7859 val_lev=17.24
+  -> no improvement for 1/12 epochs
+Epoch 30/80 [13.1s] | train_loss=1.7618 train_acc=0.8099 | val_loss=0.5440 val_acc=0.8621 val_bit_acc=0.7707 val_seq_acc=0.0000 val_bleu=61.21 val_rougeL=0.7911 val_lev=16.84
+  -> new best val_loss 0.5440, checkpoint saved
+Epoch 31/80 [12.8s] | train_loss=1.7388 train_acc=0.8164 | val_loss=0.4902 val_acc=0.8762 val_bit_acc=0.7685 val_seq_acc=0.0000 val_bleu=62.98 val_rougeL=0.8066 val_lev=14.76
+  -> new best val_loss 0.4902, checkpoint saved
+Epoch 32/80 [13.1s] | train_loss=1.7148 train_acc=0.8238 | val_loss=0.5069 val_acc=0.8726 val_bit_acc=0.7726 val_seq_acc=0.0200 val_bleu=62.86 val_rougeL=0.8033 val_lev=15.18
+  -> no improvement for 1/12 epochs
+Epoch 33/80 [12.9s] | train_loss=1.7007 train_acc=0.8278 | val_loss=0.4506 val_acc=0.8860 val_bit_acc=0.7875 val_seq_acc=0.0000 val_bleu=65.03 val_rougeL=0.8212 val_lev=12.56
+  -> new best val_loss 0.4506, checkpoint saved
+Epoch 34/80 [12.4s] | train_loss=1.6793 train_acc=0.8343 | val_loss=0.4328 val_acc=0.8891 val_bit_acc=0.7917 val_seq_acc=0.0200 val_bleu=67.60 val_rougeL=0.8300 val_lev=12.52
+  -> new best val_loss 0.4328, checkpoint saved
+Epoch 35/80 [12.6s] | train_loss=1.6604 train_acc=0.8395 | val_loss=0.4391 val_acc=0.8903 val_bit_acc=0.7575 val_seq_acc=0.0400 val_bleu=66.55 val_rougeL=0.8313 val_lev=12.74
+  -> no improvement for 1/12 epochs
+Epoch 36/80 [12.4s] | train_loss=1.6452 train_acc=0.8445 | val_loss=0.4573 val_acc=0.8860 val_bit_acc=0.7752 val_seq_acc=0.0200 val_bleu=67.14 val_rougeL=0.8286 val_lev=12.10
+  -> no improvement for 2/12 epochs
+Epoch 37/80 [13.6s] | train_loss=1.6298 train_acc=0.8491 | val_loss=0.5152 val_acc=0.8741 val_bit_acc=0.7659 val_seq_acc=0.0200 val_bleu=68.15 val_rougeL=0.8392 val_lev=12.26
+  -> no improvement for 3/12 epochs
+Epoch 38/80 [15.6s] | train_loss=1.6116 train_acc=0.8546 | val_loss=0.4258 val_acc=0.8948 val_bit_acc=0.7823 val_seq_acc=0.0600 val_bleu=68.37 val_rougeL=0.8440 val_lev=11.14
+  -> new best val_loss 0.4258, checkpoint saved
+Epoch 39/80 [15.7s] | train_loss=1.5954 train_acc=0.8594 | val_loss=0.4257 val_acc=0.8948 val_bit_acc=0.7816 val_seq_acc=0.0400 val_bleu=69.15 val_rougeL=0.8483 val_lev=10.68
+  -> new best val_loss 0.4257, checkpoint saved
+Epoch 40/80 [16.4s] | train_loss=1.5875 train_acc=0.8617 | val_loss=0.3777 val_acc=0.9067 val_bit_acc=0.8212 val_seq_acc=0.0600 val_bleu=71.76 val_rougeL=0.8596 val_lev=10.26
+  -> new best val_loss 0.3777, checkpoint saved
+Epoch 41/80 [15.3s] | train_loss=1.5753 train_acc=0.8656 | val_loss=0.3738 val_acc=0.9082 val_bit_acc=0.7800 val_seq_acc=0.0200 val_bleu=71.55 val_rougeL=0.8623 val_lev=10.86
+  -> new best val_loss 0.3738, checkpoint saved
+Epoch 42/80 [13.3s] | train_loss=1.5615 train_acc=0.8700 | val_loss=0.3637 val_acc=0.9104 val_bit_acc=0.8158 val_seq_acc=0.0400 val_bleu=71.15 val_rougeL=0.8614 val_lev=9.94
+  -> new best val_loss 0.3637, checkpoint saved
+Epoch 43/80 [15.9s] | train_loss=1.5529 train_acc=0.8725 | val_loss=0.3581 val_acc=0.9119 val_bit_acc=0.8109 val_seq_acc=0.0800 val_bleu=72.75 val_rougeL=0.8619 val_lev=9.44
+  -> new best val_loss 0.3581, checkpoint saved
+Epoch 44/80 [15.8s] | train_loss=1.5434 train_acc=0.8753 | val_loss=0.3457 val_acc=0.9154 val_bit_acc=0.8079 val_seq_acc=0.0600 val_bleu=74.40 val_rougeL=0.8715 val_lev=8.18
+  -> new best val_loss 0.3457, checkpoint saved
+Epoch 45/80 [15.9s] | train_loss=1.5324 train_acc=0.8788 | val_loss=0.3327 val_acc=0.9189 val_bit_acc=0.7934 val_seq_acc=0.0600 val_bleu=72.81 val_rougeL=0.8701 val_lev=8.96
+  -> new best val_loss 0.3327, checkpoint saved
+Epoch 46/80 [15.6s] | train_loss=1.5244 train_acc=0.8807 | val_loss=0.3227 val_acc=0.9215 val_bit_acc=0.8130 val_seq_acc=0.0800 val_bleu=76.06 val_rougeL=0.8792 val_lev=7.70
+  -> new best val_loss 0.3227, checkpoint saved
+Epoch 47/80 [14.6s] | train_loss=1.5144 train_acc=0.8840 | val_loss=0.3140 val_acc=0.9230 val_bit_acc=0.8314 val_seq_acc=0.1000 val_bleu=74.78 val_rougeL=0.8772 val_lev=7.98
+  -> new best val_loss 0.3140, checkpoint saved
+Epoch 48/80 [15.8s] | train_loss=1.5051 train_acc=0.8868 | val_loss=0.3294 val_acc=0.9198 val_bit_acc=0.8313 val_seq_acc=0.0800 val_bleu=74.38 val_rougeL=0.8770 val_lev=7.84
+  -> no improvement for 1/12 epochs
+Epoch 49/80 [16.1s] | train_loss=1.4985 train_acc=0.8887 | val_loss=0.2967 val_acc=0.9285 val_bit_acc=0.8242 val_seq_acc=0.1000 val_bleu=76.55 val_rougeL=0.8871 val_lev=7.28
+  -> new best val_loss 0.2967, checkpoint saved
+Epoch 50/80 [15.9s] | train_loss=1.4880 train_acc=0.8919 | val_loss=0.3009 val_acc=0.9274 val_bit_acc=0.8527 val_seq_acc=0.0600 val_bleu=77.19 val_rougeL=0.8960 val_lev=7.00
+  -> no improvement for 1/12 epochs
+Epoch 51/80 [15.6s] | train_loss=1.4822 train_acc=0.8937 | val_loss=0.2882 val_acc=0.9309 val_bit_acc=0.8457 val_seq_acc=0.1200 val_bleu=80.20 val_rougeL=0.9026 val_lev=6.18
+  -> new best val_loss 0.2882, checkpoint saved
+Epoch 52/80 [14.2s] | train_loss=1.4786 train_acc=0.8954 | val_loss=0.2781 val_acc=0.9335 val_bit_acc=0.8601 val_seq_acc=0.1400 val_bleu=77.32 val_rougeL=0.8963 val_lev=7.30
+  -> new best val_loss 0.2781, checkpoint saved
+Epoch 53/80 [15.9s] | train_loss=1.4662 train_acc=0.8987 | val_loss=0.2845 val_acc=0.9330 val_bit_acc=0.8603 val_seq_acc=0.0800 val_bleu=78.99 val_rougeL=0.9019 val_lev=6.94
+  -> no improvement for 1/12 epochs
+Epoch 54/80 [16.4s] | train_loss=1.4645 train_acc=0.8997 | val_loss=0.2808 val_acc=0.9340 val_bit_acc=0.8290 val_seq_acc=0.0600 val_bleu=79.06 val_rougeL=0.9026 val_lev=6.06
+  -> no improvement for 2/12 epochs
+Epoch 55/80 [15.0s] | train_loss=1.4550 train_acc=0.9026 | val_loss=0.2864 val_acc=0.9336 val_bit_acc=0.8405 val_seq_acc=0.1000 val_bleu=80.59 val_rougeL=0.9082 val_lev=6.18
+  -> no improvement for 3/12 epochs
+Epoch 56/80 [15.3s] | train_loss=1.4478 train_acc=0.9046 | val_loss=0.2623 val_acc=0.9383 val_bit_acc=0.8613 val_seq_acc=0.1200 val_bleu=81.30 val_rougeL=0.9076 val_lev=6.16
+  -> new best val_loss 0.2623, checkpoint saved
+Epoch 57/80 [14.0s] | train_loss=1.4381 train_acc=0.9078 | val_loss=0.2622 val_acc=0.9386 val_bit_acc=0.8451 val_seq_acc=0.0600 val_bleu=80.31 val_rougeL=0.9108 val_lev=6.00
+  -> new best val_loss 0.2622, checkpoint saved
+Epoch 58/80 [15.8s] | train_loss=1.4309 train_acc=0.9099 | val_loss=0.2486 val_acc=0.9428 val_bit_acc=0.8736 val_seq_acc=0.1400 val_bleu=81.67 val_rougeL=0.9178 val_lev=5.40
+  -> new best val_loss 0.2486, checkpoint saved
+Epoch 59/80 [16.0s] | train_loss=1.4260 train_acc=0.9117 | val_loss=0.2521 val_acc=0.9427 val_bit_acc=0.8500 val_seq_acc=0.0800 val_bleu=81.61 val_rougeL=0.9160 val_lev=5.32
+  -> no improvement for 1/12 epochs
+Epoch 60/80 [15.5s] | train_loss=1.4190 train_acc=0.9137 | val_loss=0.2526 val_acc=0.9429 val_bit_acc=0.8600 val_seq_acc=0.1000 val_bleu=81.40 val_rougeL=0.9180 val_lev=5.56
+  -> no improvement for 2/12 epochs
+Epoch 61/80 [15.2s] | train_loss=1.4117 train_acc=0.9163 | val_loss=0.2508 val_acc=0.9438 val_bit_acc=0.8532 val_seq_acc=0.1200 val_bleu=80.76 val_rougeL=0.9156 val_lev=5.84
+  -> no improvement for 3/12 epochs
+Epoch 62/80 [14.0s] | train_loss=1.4048 train_acc=0.9184 | val_loss=0.2689 val_acc=0.9405 val_bit_acc=0.8558 val_seq_acc=0.1400 val_bleu=82.01 val_rougeL=0.9207 val_lev=5.64
+  -> no improvement for 4/12 epochs
+Epoch 63/80 [15.6s] | train_loss=1.3996 train_acc=0.9201 | val_loss=0.2200 val_acc=0.9506 val_bit_acc=0.8860 val_seq_acc=0.1600 val_bleu=83.70 val_rougeL=0.9261 val_lev=4.60
+  -> new best val_loss 0.2200, checkpoint saved
+Epoch 64/80 [15.8s] | train_loss=1.3930 train_acc=0.9221 | val_loss=0.2238 val_acc=0.9496 val_bit_acc=0.8807 val_seq_acc=0.2000 val_bleu=85.85 val_rougeL=0.9322 val_lev=4.42
+  -> no improvement for 1/12 epochs
+Epoch 65/80 [15.9s] | train_loss=1.3908 train_acc=0.9226 | val_loss=0.2600 val_acc=0.9434 val_bit_acc=0.8988 val_seq_acc=0.1200 val_bleu=84.53 val_rougeL=0.9251 val_lev=5.34
+  -> no improvement for 2/12 epochs
+Epoch 66/80 [15.8s] | train_loss=1.3851 train_acc=0.9243 | val_loss=0.2148 val_acc=0.9525 val_bit_acc=0.8977 val_seq_acc=0.1600 val_bleu=84.58 val_rougeL=0.9295 val_lev=4.44
+  -> new best val_loss 0.2148, checkpoint saved
+Epoch 67/80 [14.8s] | train_loss=1.3814 train_acc=0.9253 | val_loss=0.2120 val_acc=0.9533 val_bit_acc=0.8786 val_seq_acc=0.1600 val_bleu=85.03 val_rougeL=0.9314 val_lev=4.52
+  -> new best val_loss 0.2120, checkpoint saved
+Epoch 68/80 [15.7s] | train_loss=1.3768 train_acc=0.9266 | val_loss=0.2038 val_acc=0.9548 val_bit_acc=0.9107 val_seq_acc=0.1600 val_bleu=85.59 val_rougeL=0.9291 val_lev=3.96
+  -> new best val_loss 0.2038, checkpoint saved
+Epoch 69/80 [16.0s] | train_loss=1.3703 train_acc=0.9284 | val_loss=0.2017 val_acc=0.9557 val_bit_acc=0.8906 val_seq_acc=0.1600 val_bleu=86.30 val_rougeL=0.9349 val_lev=3.98
+  -> new best val_loss 0.2017, checkpoint saved
+Epoch 70/80 [16.1s] | train_loss=1.3668 train_acc=0.9296 | val_loss=0.2108 val_acc=0.9541 val_bit_acc=0.8694 val_seq_acc=0.1800 val_bleu=84.72 val_rougeL=0.9272 val_lev=4.84
+  -> no improvement for 1/12 epochs
+Epoch 71/80 [15.3s] | train_loss=1.3611 train_acc=0.9312 | val_loss=0.1982 val_acc=0.9563 val_bit_acc=0.9125 val_seq_acc=0.3200 val_bleu=88.10 val_rougeL=0.9408 val_lev=3.22
+  -> new best val_loss 0.1982, checkpoint saved
+Epoch 72/80 [14.7s] | train_loss=1.3595 train_acc=0.9312 | val_loss=0.2301 val_acc=0.9508 val_bit_acc=0.8820 val_seq_acc=0.1400 val_bleu=85.74 val_rougeL=0.9339 val_lev=4.40
+  -> no improvement for 1/12 epochs
+Epoch 73/80 [15.3s] | train_loss=1.3555 train_acc=0.9323 | val_loss=0.2032 val_acc=0.9564 val_bit_acc=0.9222 val_seq_acc=0.2200 val_bleu=86.81 val_rougeL=0.9358 val_lev=4.20
+  -> no improvement for 2/12 epochs
+Epoch 74/80 [15.5s] | train_loss=1.3535 train_acc=0.9333 | val_loss=0.1918 val_acc=0.9584 val_bit_acc=0.8955 val_seq_acc=0.2200 val_bleu=86.42 val_rougeL=0.9353 val_lev=4.02
+  -> new best val_loss 0.1918, checkpoint saved
+Epoch 75/80 [15.8s] | train_loss=1.3483 train_acc=0.9344 | val_loss=0.2155 val_acc=0.9539 val_bit_acc=0.9026 val_seq_acc=0.2000 val_bleu=87.27 val_rougeL=0.9378 val_lev=3.72
+  -> no improvement for 1/12 epochs
+Epoch 76/80 [15.7s] | train_loss=1.3459 train_acc=0.9354 | val_loss=0.2009 val_acc=0.9567 val_bit_acc=0.8818 val_seq_acc=0.2400 val_bleu=87.12 val_rougeL=0.9368 val_lev=3.74
+  -> no improvement for 2/12 epochs
+Epoch 77/80 [14.7s] | train_loss=1.3416 train_acc=0.9364 | val_loss=0.1924 val_acc=0.9591 val_bit_acc=0.9084 val_seq_acc=0.2000 val_bleu=87.09 val_rougeL=0.9341 val_lev=4.68
+  -> no improvement for 3/12 epochs
+Epoch 78/80 [15.3s] | train_loss=1.3383 train_acc=0.9371 | val_loss=0.1825 val_acc=0.9614 val_bit_acc=0.9050 val_seq_acc=0.2000 val_bleu=86.75 val_rougeL=0.9341 val_lev=4.38
+  -> new best val_loss 0.1825, checkpoint saved
+Epoch 79/80 [15.2s] | train_loss=1.3358 train_acc=0.9381 | val_loss=0.1805 val_acc=0.9614 val_bit_acc=0.8921 val_seq_acc=0.2400 val_bleu=88.39 val_rougeL=0.9412 val_lev=3.60
+  -> new best val_loss 0.1805, checkpoint saved
+Epoch 80/80 [14.6s] | train_loss=1.3319 train_acc=0.9390 | val_loss=0.1746 val_acc=0.9628 val_bit_acc=0.9076 val_seq_acc=0.3200 val_bleu=88.56 val_rougeL=0.9441 val_lev=2.70
+  -> new best val_loss 0.1746, checkpoint saved
+
+Loading best checkpoint for final test evaluation...
+
+============================================================
+FINAL TEST METRICS: C1
+============================================================
+test_loss:        0.1769
+test_accuracy:    0.9630
+test_bit_acc:     0.8808
+test_seq_acc:     0.2200
+test_bleu:        85.58
+test_rouge_l:     0.9429
+test_levenshtein: 3.64
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  20%|█▉        | 19.6MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  20%|█▉        | 19.6MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  20%|█▉        | 19.6MB / 98.2MB, 1.90MB/s  
+
+  ...ckpoints_v5/C1_v5_best.pt:  48%|████▊     | 47.6MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  48%|████▊     | 47.6MB / 98.2MB, 4.59MB/s  
+
+  ...ckpoints_v5/C1_v5_best.pt:  69%|██████▊   | 67.4MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  69%|██████▊   | 67.4MB / 98.2MB, 6.45MB/s  
+
+  ...ckpoints_v5/C1_v5_best.pt:  69%|██████▊   | 67.4MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  69%|██████▊   | 67.4MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  69%|██████▊   | 67.4MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  69%|██████▉   | 67.9MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  69%|██████▉   | 67.9MB / 98.2MB, 6.26MB/s  
+New Data Upload               :   2%|▏         |  566kB / 30.9MB, 54.0kB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  69%|██████▉   | 67.9MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  69%|██████▉   | 67.9MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  69%|██████▉   | 67.9MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  69%|██████▉   | 67.9MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  69%|██████▉   | 67.9MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  69%|██████▉   | 67.9MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  70%|███████   | 69.0MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  70%|███████   | 69.0MB / 98.2MB, 5.95MB/s  
+New Data Upload               :   5%|▌         | 1.70MB / 30.9MB,  156kB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  70%|███████   | 69.0MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  71%|███████   | 69.6MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  71%|███████   | 69.6MB / 98.2MB, 5.89MB/s  
+New Data Upload               :   7%|▋         | 2.26MB / 30.9MB,  206kB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  71%|███████   | 69.6MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  71%|███████   | 69.6MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  73%|███████▎  | 71.9MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  73%|███████▎  | 71.9MB / 98.2MB, 5.93MB/s  
+New Data Upload               :  15%|█▍        | 4.53MB / 30.9MB,  410kB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  73%|███████▎  | 71.9MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  74%|███████▍  | 73.0MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  74%|███████▍  | 73.0MB / 98.2MB, 5.93MB/s  
+New Data Upload               :  18%|█▊        | 5.66MB / 30.9MB,  506kB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  74%|███████▍  | 73.0MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  74%|███████▍  | 73.0MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  76%|███████▌  | 74.7MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  76%|███████▌  | 74.7MB / 98.2MB, 5.92MB/s  
+New Data Upload               :  24%|██▍       | 7.35MB / 30.9MB,  647kB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  76%|███████▌  | 74.7MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  80%|███████▉  | 78.1MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  80%|███████▉  | 78.1MB / 98.2MB, 6.11MB/s  
+New Data Upload               :  35%|███▍      | 10.7MB / 30.9MB,  944kB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  80%|███████▉  | 78.1MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  80%|███████▉  | 78.1MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  83%|████████▎ | 81.5MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  83%|████████▎ | 81.5MB / 98.2MB, 6.25MB/s  
+New Data Upload               :  46%|████▌     | 14.1MB / 30.9MB, 1.23MB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  83%|████████▎ | 81.5MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  86%|████████▋ | 84.9MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  86%|████████▋ | 84.9MB / 98.2MB, 6.44MB/s  
+New Data Upload               :  57%|█████▋    | 17.5MB / 30.9MB, 1.51MB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  86%|████████▋ | 84.9MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  88%|████████▊ | 86.6MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  88%|████████▊ | 86.6MB / 98.2MB, 6.48MB/s  
+New Data Upload               :  62%|██████▏   | 19.2MB / 30.9MB, 1.63MB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  90%|████████▉ | 88.3MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  90%|████████▉ | 88.3MB / 98.2MB, 6.57MB/s  
+New Data Upload               :  68%|██████▊   | 20.9MB / 30.9MB, 1.77MB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  90%|████████▉ | 88.3MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  93%|█████████▎| 91.7MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  93%|█████████▎| 91.7MB / 98.2MB, 6.75MB/s  
+New Data Upload               :  79%|███████▉  | 24.3MB / 30.9MB, 2.04MB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  93%|█████████▎| 91.7MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt:  96%|█████████▌| 93.9MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  96%|█████████▌| 93.9MB / 98.2MB, 6.83MB/s  
+New Data Upload               :  86%|████████▌ | 26.6MB / 30.9MB, 2.20MB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  97%|█████████▋| 95.6MB / 98.2MB            [A[AProcessing Files (0 / 1)      :  97%|█████████▋| 95.6MB / 98.2MB, 6.92MB/s  
+New Data Upload               :  92%|█████████▏| 28.3MB / 30.9MB, 2.33MB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt:  97%|█████████▋| 95.6MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|█████████▉| 98.2MB / 98.2MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 98.2MB / 98.2MB, 7.02MB/s  
+New Data Upload               : 100%|█████████▉| 30.9MB / 30.9MB, 2.52MB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|█████████▉| 98.2MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|█████████▉| 98.2MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|█████████▉| 98.2MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|█████████▉| 98.2MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|█████████▉| 98.2MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|██████████| 98.2MB / 98.2MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 98.2MB / 98.2MB, 6.65MB/s  
+New Data Upload               : 100%|██████████| 30.9MB / 30.9MB, 2.39MB/s  [A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|██████████| 98.2MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|██████████| 98.2MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|██████████| 98.2MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|██████████| 98.2MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|██████████| 98.2MB / 98.2MB            [A[A
+
+  ...ckpoints_v5/C1_v5_best.pt: 100%|██████████| 98.2MB / 98.2MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 98.2MB / 98.2MB, 6.36MB/s  
+New Data Upload               : 100%|██████████| 30.9MB / 30.9MB, 2.28MB/s  
+  ...ckpoints_v5/C1_v5_best.pt: 100%|██████████| 98.2MB / 98.2MB            
+Uploaded checkpoint to https://huggingface.co/Sami-on-hugging-face/transformer-from-scratch/blob/main/C1/C1_v5_best.pt
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading wandb-summary.json
+wandb: uploading summary, console lines 173-176
+wandb: 
+wandb: Run history:
+wandb:             epoch ▁▁▁▁▂▂▂▂▂▃▃▃▃▃▄▄▄▄▄▄▅▅▅▅▆▆▆▆▆▆▇▇▇▇▇█████
+wandb:    epoch_time_sec ▂▂▂▂▂▂▂▂▂▂▂▃▂▂▂▁▃▇▇█▂▇▇▇▄█▆▆▄▇▆▄▇▇▇▇▅▆▆▆
+wandb:       global_step ▁▁▁▁▁▂▂▂▂▂▂▃▃▃▃▃▄▄▄▄▄▄▅▅▅▅▅▆▆▆▆▆▆▇▇▇▇▇▇█
+wandb:   peak_gpu_mem_mb ▁▄██████████████████████████████████████
+wandb:     test/accuracy ▁
+wandb: test/bit_accuracy ▁
+wandb:         test/bleu ▁
+wandb:  test/levenshtein ▁
+wandb:         test/loss ▁
+wandb:      test/rouge_l ▁
+wandb:               +13 ...
+wandb: 
+wandb: Run summary:
+wandb:             epoch 80
+wandb:    epoch_time_sec 14.58156
+wandb:       global_step 17200
+wandb:   peak_gpu_mem_mb 4622.9082
+wandb:     test/accuracy 0.96299
+wandb: test/bit_accuracy 0.88076
+wandb:         test/bleu 85.57902
+wandb:  test/levenshtein 3.64
+wandb:         test/loss 0.17691
+wandb:      test/rouge_l 0.94285
+wandb:               +13 ...
+wandb: 
+wandb: 🚀 View run C1_v5 at: https://wandb.ai/m-sami-pune-vellore-institute-of-technology/anlp-assignment1/runs/rb35d2jk
+wandb: ⭐️ View project at: https://wandb.ai/m-sami-pune-vellore-institute-of-technology/anlp-assignment1
+wandb: Synced 5 W&B file(s), 80 media file(s), 160 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260902_214459-rb35d2jk/logs
+Training curves saved to ../outputs_v5/C1_v5_training_curves.png
+
+================================================================================
+FINAL COMPARISON ACROSS ALL CONFIGURATIONS
+================================================================================
+Config       Loss   TokenAcc   BitAcc   SeqAcc     BLEU   ROUGE-L      Lev
+--------------------------------------------------------------------------------
+C1         0.1769     0.9630   0.8808   0.2200    85.58    0.9429     3.64
+Results saved to ../outputs_v5/final_comparison.json
+Ablation comparison chart saved to ../outputs_v5/ablation_comparison.png

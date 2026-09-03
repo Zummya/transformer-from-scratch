@@ -29,17 +29,6 @@ class LayerNorm(nn.Module):
     LayerNorm normalizes each token's feature vector independently,
     making it suitable for variable length sequences.
     """
-class LayerNorm(nn.Module):
-    """
-    Layer Normalization (Ba et al., 2016).
-
-    Normalizes across the feature dimension (d_model), then applies
-    learnable per-feature scale (gamma) and shift (beta).
-
-    Unlike BatchNorm which normalizes across the batch dimension,
-    LayerNorm normalizes each token's feature vector independently,
-    making it suitable for variable length sequences.
-    """
 
     def __init__(self, d_model: int, eps: float = 1e-6):
         """
@@ -85,17 +74,6 @@ class LayerNorm(nn.Module):
         return self.gamma * x_norm + self.beta
 
 
-class RMSNorm(nn.Module):
-    """
-    Root Mean Square Layer Normalization (Zhang & Sennrich, 2019).
-
-    A simpler alternative to LayerNorm that drops the mean-centering
-    (re-centering) step and only performs re-scaling via the RMS.
-    Empirically matches LayerNorm quality with fewer operations.
-
-    Used in LLaMA, Mistral, and our C4 configuration.
-    No shift parameter (beta) -- only a scale parameter (gamma).
-    """
 class RMSNorm(nn.Module):
     """
     Root Mean Square Layer Normalization (Zhang & Sennrich, 2019).
@@ -324,6 +302,4 @@ if __name__ == "__main__":
     )
     print("mean shift sensitivity OK\n")
 
-    print("=" * 50)
     print("ALL TESTS PASSED")
-    print("=" * 50)

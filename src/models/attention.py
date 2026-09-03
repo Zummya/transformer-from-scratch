@@ -374,7 +374,5 @@ if __name__ == "__main__":
     assert weights_mqa.shape == (B, num_heads, S, S)
     print("MQA edge case (num_kv_heads=1) shapes OK\n")
 
-    print("="*50)
     print("ALL TESTS PASSED")
-    print("="*50)
     

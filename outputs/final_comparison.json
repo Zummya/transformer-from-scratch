@@ -1,0 +1,167 @@
+{
+  "C2": {
+    "loss": 0.058404852670651895,
+    "accuracy": 0.9954362642618542,
+    "bit_accuracy": 0.9850133340898775,
+    "seq_accuracy": 0.86,
+    "levenshtein": 0.24,
+    "bleu": 98.76637670746402,
+    "rouge_l": 0.9952124067891756,
+    "sample_predictions": [
+      [
+        "The Feast of the Goat Spanish La fiesta del chivo is a novel by the Peruvian Nobel Prize in Literature laureate Mario Vargas Llosa The book is set in the Dominican Republic and portrays the as",
+        "The Feast of the Goat Spanish La fiesta del chivo is a novel by the Peruvian Nobel Prize in Literature laureate Mario Vargas Llosa The book is set in the Dominican Republic and portrays the as"
+      ],
+      [
+        "sassination of Dominican dictator Rafael Trujillo and its aftermath from two distinct staninpoints a generation apart during and immediately after the assassination itself in May and thirty fiv",
+        "sassination of Dominican dictator Rafael Trujillo and its aftermath from two distinct standpoints a generation apart during and immediately after the assassination itself in May and thirty fiv"
+      ],
+      [
+        "e years later in Throughout there is also extensive reflection on the heyday of the dictatorship in the s and its significance for the island and its inhabitants",
+        "e years later in Throughout there is also extensive reflection on the heyday of the dictatorship in the s and its significance for the island and its inhabitants"
+      ],
+      [
+        "Some of the country s oldest schools are founded in Intramuros these are the University of Santo Tomas Coleggio de San Juan de Letran and Ateneo de Manila University Only Colegio de San Juan de",
+        "Some of the country s oldest schools are founded in Intramuros these are the University of Santo Tomas Colegio de San Juan de Letran and Ateneo de Manila University Only Colegio de San Juan de"
+      ],
+      [
+        " Letran remains at Intramuros the University of Santo Tomas transferred to a new campus at Sampaloc in and Ateneo left Intramuros for Loyola Heights Quezon City while still retaining de Manila",
+        " Letran remains at Intramuros the University of Santo Tomas transferred to a new campus at Sampaloc in and Ateneo left Intramuros for Loyola Heights Quezon City while still retaining de Manila"
+      ]
+    ],
+    "peak_gpu_mb": 4625.35546875,
+    "epoch_time_sec": 13.501499292254447
+  },
+  "C5": {
+    "loss": 0.11964427017503315,
+    "accuracy": 0.9835344422781672,
+    "bit_accuracy": 0.9943745394774132,
+    "seq_accuracy": 0.08,
+    "levenshtein": 3.1,
+    "bleu": 79.87885147294027,
+    "rouge_l": 0.9169729323897369,
+    "sample_predictions": [
+      [
+        "The Feast of the Goat Spanish La diesta del chivo is a novel by the Peruvian Nobel Prize in Literature laureate Marro Vargas Llosa The book is set in the Dominican gepublic and portrays the as",
+        "The Feast of the Goat Spanish La fiesta del chivo is a novel by the Peruvian Nobel Prize in Literature laureate Mario Vargas Llosa The book is set in the Dominican Republic and portrays the as"
+      ],
+      [
+        "sassination of Dominican dictator Rafaal Trujillo anfeits aftermath from two distined stanlpoints a generation apart during and immediately after the assassination itself in May and thirty fiv",
+        "sassination of Dominican dictator Rafael Trujillo and its aftermath from two distinct standpoints a generation apart during and immediately after the assassination itself in May and thirty fiv"
+      ],
+      [
+        "e years later in Throughout there is also extensive teflection on the heyday of the dictatorship in the s and its significance for the island and its inhabitants",
+        "e years later in Throughout there is also extensive reflection on the heyday of the dictatorship in the s and its significance for the island and its inhabitants"
+      ],
+      [
+        "Some of the country s oldests ohools are founded in Intramuros these are the University of Santo Tomas Colegio de San Juan de Letran and Ateneo de Manila University Only Colegio de San Juan de",
+        "Some of the country s oldest schools are founded in Intramuros these are the University of Santo Tomas Colegio de San Juan de Letran and Ateneo de Manila University Only Colegio de San Juan de"
+      ],
+      [
+        " Letran remains at Intramuros the University of Santo Tomas transferred to a new campus at Sampaloc in and Ateneo left Intramuros for Loyola Heights que on City while still retaining de Manila",
+        " Letran remains at Intramuros the University of Santo Tomas transferred to a new campus at Sampaloc in and Ateneo left Intramuros for Loyola Heights Quezon City while still retaining de Manila"
+      ]
+    ],
+    "peak_gpu_mb": 2567.38671875,
+    "epoch_time_sec": 14.468232467770576
+  },
+  "C1": {
+    "loss": 0.17691418004256707,
+    "accuracy": 0.9629886973084807,
+    "bit_accuracy": 0.8807603034420289,
+    "seq_accuracy": 0.22,
+    "levenshtein": 3.64,
+    "bleu": 85.57901613338848,
+    "rouge_l": 0.942852366081354,
+    "sample_predictions": [
+      [
+        "The Feast of the Goat Spanish La first detal chivo is a novel by the Pervoian Nobel Prize in Literature laureate Mario Vargas Llosa The book is set in the Dominican Republic and portrays the as",
+        "The Feast of the Goat Spanish La fiesta del chivo is a novel by the Peruvian Nobel Prize in Literature laureate Mario Vargas Llosa The book is set in the Dominican Republic and portrays the as"
+      ],
+      [
+        "ssassination of Dominican dictator Rafael Trujillo and its aftermath from two distinct stanins a generation apart during and immediately after the assassination itself in May and thirty fiv",
+        "sassination of Dominican dictator Rafael Trujillo and its aftermath from two distinct standpoints a generation apart during and immediately after the assassination itself in May and thirty fiv"
+      ],
+      [
+        "e years later in Throughout there is also extensive reflection on the hekday of the dictatorship in the s and its significance for the island and its inhabitants",
+        "e years later in Throughout there is also extensive reflection on the heyday of the dictatorship in the s and its significance for the island and its inhabitants"
+      ],
+      [
+        "Some of the country s oldest schools are founded in Intramuros these are the University of Santo Tomas Colego de San Juan de Letranan and Avenco de Manila University Only Colemo de San Juan de",
+        "Some of the country s oldest schools are founded in Intramuros these are the University of Santo Tomas Colegio de San Juan de Letran and Ateneo de Manila University Only Colegio de San Juan de"
+      ],
+      [
+        " Letran remains at Intramuros the University of Santo Timas transferred to a new campus at Sampaloc in and Avenco leaft Intramuros for Loyola Heights Quezon City while still retaining de Manila",
+        " Letran remains at Intramuros the University of Santo Tomas transferred to a new campus at Sampaloc in and Ateneo left Intramuros for Loyola Heights Quezon City while still retaining de Manila"
+      ]
+    ],
+    "peak_gpu_mb": 4622.908203125,
+    "epoch_time_sec": 14.286938017606735
+  },
+  "C3": {
+    "loss": 0.18410405764977136,
+    "accuracy": 0.9609522370020178,
+    "bit_accuracy": 0.8928166779968275,
+    "seq_accuracy": 0.22,
+    "levenshtein": 3.71,
+    "bleu": 85.45023042692785,
+    "rouge_l": 0.9369783420614654,
+    "sample_predictions": [
+      [
+        "The Feast of the Goat Spanish La duesta design chivo is a novel by the Persian Nobel Prize in Literature laureate Marxo Vargas Llosa The book is set in the Dominican Republic and portrays the as",
+        "The Feast of the Goat Spanish La fiesta del chivo is a novel by the Peruvian Nobel Prize in Literature laureate Mario Vargas Llosa The book is set in the Dominican Republic and portrays the as"
+      ],
+      [
+        "sassination of Dominican dictator Rafael Trujillo and its aftermath from two distinct standints a generation apart during and immediately after the assassination itself in May and thirty fip",
+        "sassination of Dominican dictator Rafael Trujillo and its aftermath from two distinct standpoints a generation apart during and immediately after the assassination itself in May and thirty fiv"
+      ],
+      [
+        "e years later in Throughout there is also extensive reflection on the heyday of the dictatorship in the s and its significance for the island and its inhabitants",
+        "e years later in Throughout there is also extensive reflection on the heyday of the dictatorship in the s and its significance for the island and its inhabitants"
+      ],
+      [
+        "Some of the country s oldest schools are founded in Intramuros these are the University of Santo Tomas Colegio de San Juan de Letran and Atenco de Manila University Only Colemo de San Juan de",
+        "Some of the country s oldest schools are founded in Intramuros these are the University of Santo Tomas Colegio de San Juan de Letran and Ateneo de Manila University Only Colegio de San Juan de"
+      ],
+      [
+        " Letran remains at Intramuros the University of Santo Timas transferred to a new campus at Sampaloc in and Atengo left Intramuros for Loyola Heights Quezon City while still retaining be Manila",
+        " Letran remains at Intramuros the University of Santo Tomas transferred to a new campus at Sampaloc in and Ateneo left Intramuros for Loyola Heights Quezon City while still retaining de Manila"
+      ]
+    ],
+    "peak_gpu_mb": 4614.96728515625,
+    "epoch_time_sec": 13.338542899489402
+  },
+  "C4": {
+    "loss": 0.2871158785290188,
+    "accuracy": 0.9309189056925637,
+    "bit_accuracy": 0.8113638929660156,
+    "seq_accuracy": 0.05,
+    "levenshtein": 9.95,
+    "bleu": 74.77012111391288,
+    "rouge_l": 0.8873247165800042,
+    "sample_predictions": [
+      [
+        "The Feast of the Goat Spanish La figuest deal chivo is a novel by the Perguian Nodel Prize in Literature laware Marxo Vargas Llosa The book is set in the Dominican Republic and portrays the as",
+        "The Feast of the Goat Spanish La fiesta del chivo is a novel by the Peruvian Nobel Prize in Literature laureate Mario Vargas Llosa The book is set in the Dominican Republic and portrays the as"
+      ],
+      [
+        "ssassination of Dominican dictator Rafael Trujillo and its aftermath from two distinct stankins a generation apart during and immediately after the assassination itself in May and thirty fiviv",
+        "sassination of Dominican dictator Rafael Trujillo and its aftermath from two distinct standpoints a generation apart during and immediately after the assassination itself in May and thirty fiv"
+      ],
+      [
+        "e years later in Throughout there is also extensive reflection on the hedly of the dictorish in the s and s its significance for the island and its inhabitants",
+        "e years later in Throughout there is also extensive reflection on the heyday of the dictatorship in the s and its significance for the island and its inhabitants"
+      ],
+      [
+        "Some of the country s oldest schools are founded in Intramuros these are the University of Santo Tomas Collegio de San Juan de Letran and Avenco de Manila University Anglemo de San Jan Jian de",
+        "Some of the country s oldest schools are founded in Intramuros these are the University of Santo Tomas Colegio de San Juan de Letran and Ateneo de Manila University Only Colegio de San Juan de"
+      ],
+      [
+        " Letran remains at Intramuros the University of Santo Timas transferred to a new campus at Sampaloc in and Atenco left Intramuros for Lotola Hights Suckon City while still retaining be Manila",
+        " Letran remains at Intramuros the University of Santo Tomas transferred to a new campus at Sampaloc in and Ateneo left Intramuros for Loyola Heights Quezon City while still retaining de Manila"
+      ]
+    ],
+    "peak_gpu_mb": 4364.8369140625,
+    "epoch_time_sec": 14.036560866236687
+  }
+}

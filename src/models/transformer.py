@@ -1,12 +1,18 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+import math
 from dataclasses import dataclass, field
 from typing import Type
 
-from attention import MultiHeadAttention, GroupedQueryAttention
-from positional import SinusoidalPositionalEncoding, RotaryPositionalEmbedding
-from norm import LayerNorm, RMSNorm
+try:
+    from .attention import MultiHeadAttention, GroupedQueryAttention
+    from .positional import SinusoidalPositionalEncoding, RotaryPositionalEmbedding
+    from .norm import LayerNorm, RMSNorm
+except (ImportError, ValueError):
+    from attention import MultiHeadAttention, GroupedQueryAttention
+    from positional import SinusoidalPositionalEncoding, RotaryPositionalEmbedding
+    from norm import LayerNorm, RMSNorm
 
 def make_src_mask(src: torch.Tensor, pad_idx: int = 0) -> torch.Tensor:
     """
@@ -138,7 +144,7 @@ class TransformerConfig:
             attention_type="GQA",
             positional_encoding_type="sinusoidal",
             norm_class=LayerNorm,
-            num_kv_heads=2,    # 8 Q heads, 2 KV heads, groups of 4
+            num_kv_heads=4,    # 8 Q heads, 4 KV heads, groups of 2
             **kwargs
         )
 
@@ -320,7 +326,7 @@ class DecoderLayer(nn.Module):
                 d_model=config.d_model,
                 num_heads=config.num_heads,
                 dropout=config.dropout,
-                rope=None    # RoPE is never applied to cross-attention
+                rope=rope    # Apply RoPE to cross-attention for relative position alignment
             )
         elif config.attention_type == "GQA":
             self.self_attn = GroupedQueryAttention(
@@ -334,7 +340,7 @@ class DecoderLayer(nn.Module):
                 d_model=config.d_model,
                 num_heads=config.num_heads,
                 dropout=config.dropout,
-                rope=None    # RoPE is never applied to cross-attention
+                rope=rope    # Apply RoPE to cross-attention for relative position alignment
             )
         else:
             raise ValueError(
@@ -452,9 +458,9 @@ class Encoder(nn.Module):
         Returns:
             (Batch, SeqLen_src, d_model) encoded representations
         """
-        # 1. Token embedding
+        # 1. Token embedding scaled by sqrt(d_model) as in Attention Is All You Need Sec 3.4
         # (B, S) -> (B, S, d_model)
-        x = self.embedding(src)
+        x = self.embedding(src) * math.sqrt(self.config.d_model)
 
         # 2. Add positional encoding (only if sinusoidal)
         if self.pos_encoding is not None:
@@ -543,9 +549,9 @@ class Decoder(nn.Module):
         Returns:
             (Batch, SeqLen_tgt, d_model) decoded representations
         """
-        # 1. Token embedding
+        # 1. Token embedding scaled by sqrt(d_model) as in Attention Is All You Need Sec 3.4
         # (B, S_tgt) -> (B, S_tgt, d_model)
-        x = self.embedding(tgt)
+        x = self.embedding(tgt) * math.sqrt(self.config.d_model)
 
         # 2. Add positional encoding (only if sinusoidal)
         if self.pos_encoding is not None:
@@ -955,6 +961,4 @@ if __name__ == "__main__":
             f"{model.count_parameters():>12,}"
         )
 
-    print("\n" + "=" * 50)
     print("ALL TESTS PASSED")
-    print("=" * 50)
