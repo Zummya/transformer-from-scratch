@@ -1,0 +1,8 @@
+torch
+numpy
+matplotlib
+sacrebleu
+rouge-score
+python-Levenshtein
+wandb
+huggingface_hub

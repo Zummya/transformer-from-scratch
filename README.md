@@ -1,142 +1,72 @@
-# Transformer from Scratch
-## Architectural Ablation Study
+# Transformer from scratch
 
----
+I built an encoder-decoder Transformer from scratch in PyTorch, using only basic tensor operations, and ran an ablation over five design choices on a decryption task: recovering English sentences from the Brown Corpus from their encrypted bit streams.
 
-## 1. Project Overview
+What I wrote by hand:
 
-This repository contains an end-to-end Sequence-to-Sequence Transformer built entirely **from scratch** using basic PyTorch tensor operations. 
+- Scaled dot-product attention, multi-head attention and grouped-query attention (`src/models/attention.py`)
+- Sinusoidal positional encoding and rotary position embeddings (`src/models/positional.py`)
+- LayerNorm and RMSNorm (`src/models/norm.py`)
+- The encoder, decoder and full model (`src/models/transformer.py`)
+- A BPE tokenizer (`src/dataset.py`)
+- A Byte Latent Transformer with a local encoder, a global stack, a local decoder and patch cross-attention (`src/models/blt.py`), with patch boundaries set by the entropy of a bigram byte model (`src/entropy.py`)
+- Training with a Noam schedule, greedy decoding, and the metrics: bit accuracy, sequence accuracy, Levenshtein distance, BLEU and ROUGE-L (`src/train.py`, `src/utils.py`)
 
-The model learns to invert a stream cipher mapping encrypted binary bit sequences (`brown_cipher.txt`) to plaintext English sentences (`brown_plain.txt`) from the Brown Corpus. The project explores a controlled ablation study across five configurations (C1 through C5) to evaluate the impact of positional encodings, attention mechanisms, normalization methods, and token-free byte-level modeling.
+Each configuration changes one thing from the base model:
 
----
+| Config | Change | Positional encoding | Attention | Normalization | Input units |
+|---|---|---|---|---|---|
+| C1 | none (base) | sinusoidal | multi-head | LayerNorm | BPE, 1k vocabulary |
+| C2 | positional encoding | RoPE | multi-head | LayerNorm | BPE, 1k vocabulary |
+| C3 | attention | sinusoidal | grouped-query, 4 KV heads | LayerNorm | BPE, 1k vocabulary |
+| C4 | normalization | sinusoidal | multi-head | RMSNorm | BPE, 1k vocabulary |
+| C5 | tokenization | sinusoidal | multi-head | LayerNorm | bytes with BLT patches |
 
-## 2. External Links (Checkpoints & Experiment Tracking)
+The full write-up is [Report.pdf](Report.pdf). Built for the Advanced NLP course at IIIT Hyderabad (Monsoon 2026).
 
-* **Hugging Face Model Checkpoints Repository:**  
-  [https://huggingface.co/Sami-on-hugging-face/transformer-from-scratch](https://huggingface.co/Sami-on-hugging-face/transformer-from-scratch)  
-  *Contains pre-trained `.pt` checkpoints for all five configurations (C1 through C5).*
-* **Weights & Biases (WandB) Project Dashboard:**  
-  [https://wandb.ai/m-sami-pune-vellore-institute-of-technology/anlp-assignment1](https://wandb.ai/m-sami-pune-vellore-institute-of-technology/anlp-assignment1)  
-  *(Note: Due to organizational domain restrictions on academic accounts, the live dashboard will be demonstrated during evaluation).*
+## Papers
 
----
+- Vaswani et al. [Attention Is All You Need](https://arxiv.org/abs/1706.03762). NeurIPS 2017.
+- Su et al. [RoFormer: Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/abs/2104.09864). 2021.
+- Ainslie et al. [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245). EMNLP 2023.
+- Zhang and Sennrich. [Root Mean Square Layer Normalization](https://arxiv.org/abs/1910.07467). NeurIPS 2019.
+- Pagnoni et al. [Byte Latent Transformer: Patches Scale Better Than Tokens](https://arxiv.org/abs/2412.09871). 2024.
 
-## 3. Directory Structure (Section 5 Compliant)
+## Setup
 
-```text
-2025121005_assignment1/
-├── src/
-│   ├── models/
-│   │   ├── attention.py       # Scaled Dot-Product, Multi-Head Attention (MHA), Grouped-Query Attention (GQA)
-│   │   ├── positional.py      # Sinusoidal Positional Encoding, Rotary Position Embedding (RoPE)
-│   │   ├── norm.py            # Custom LayerNorm (with affine params) and RMSNorm
-│   │   ├── blt.py             # Byte Latent Transformer: Local Encoder, Local Decoder, Patch Attention
-│   │   └── transformer.py     # Base Transformer Encoder/Decoder stack and Configuration classes
-│   ├── dataset.py             # Segmented dataset loader, 8-bit to byte packer, BPE/BLT collators
-│   ├── entropy.py             # Bigram entropy threshold computation for dynamic BLT patching
-│   ├── train.py               # Complete training, evaluation loop, WandB sync, and checkpointing
-│   └── utils.py               # Metric calculations (Bit Acc, Seq Acc, Levenshtein, BLEU, ROUGE) and plots
-├── outputs/                   # Evaluation plots and training execution logs
-│   ├── ablation_comparison.png
-│   ├── c1_vs_c5_memory_speed.png
-│   ├── C1_training_curves.png
-│   ├── C2_training_curves.png
-│   ├── C3_training_curves.png
-│   ├── C4_training_curves.png
-│   ├── C5_training_curves.png
-│   ├── final_comparison.json
-│   ├── run_c1.log
-│   ├── run_c2.log
-│   ├── run_c3.log
-│   ├── run_c4.log
-│   └── run_c5.log
-├── README.md                  # This setup and documentation file
-└── Report.pdf                 # Final 6-page project report
-```
-
----
-
-## 4. Environment Setup
-
-### Prerequisites
-* Python 3.10 or higher
-* CUDA 12.x compatible GPU (recommended: 8GB+ VRAM)
-
-### Installation
-Create and activate a virtual environment, then install dependencies:
+Python 3.10 or newer and a CUDA GPU (8 GB is enough).
 
 ```bash
 python -m venv venv
 source venv/bin/activate
-
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-pip install sacrebleu rouge-score wandb huggingface_hub tokenizers matplotlib numpy
+pip install -r requirements.txt
 ```
 
----
+The data is in `data/` (`brown_cipher.txt` and `brown_plain.txt`, 5,000 aligned pairs). Training runs from `src/`:
 
-## 5. Ablation Configurations Summary
-
-| Config | Change from Base | Positional Encoding | Attention Mechanism | Normalization | Tokenization |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| **C1** | None (Base) | Sinusoidal Absolute | Multi-Head (MHA) | LayerNorm | Subword (BPE 1k) |
-| **C2** | Positional Encoding | **RoPE** | Multi-Head (MHA) | LayerNorm | Subword (BPE 1k) |
-| **C3** | Attention Mechanism | Sinusoidal Absolute | **GQA (4 KV heads)** | LayerNorm | Subword (BPE 1k) |
-| **C4** | Normalization | Sinusoidal Absolute | Multi-Head (MHA) | **RMSNorm** | Subword (BPE 1k) |
-| **C5** | Tokenization | Sinusoidal Absolute | Multi-Head (MHA) | LayerNorm | **BLT (Token-Free)** |
-
----
-
-## 6. How to Run Training and Evaluation
-
-All scripts are executed from within the `src/` directory.
-
-### Train a Specific Configuration
 ```bash
 cd src
-
-# Train C1 (Base Transformer)
 python train.py --config C1 --epochs 80 --output_dir ../outputs --checkpoint_dir ../checkpoints
-
-# Train C2 (Rotary Position Embeddings)
-python train.py --config C2 --epochs 80 --output_dir ../outputs --checkpoint_dir ../checkpoints
-
-# Train C3 (Grouped-Query Attention, 4 KV heads)
-python train.py --config C3 --epochs 80 --output_dir ../outputs --checkpoint_dir ../checkpoints
-
-# Train C4 (Root Mean Square Layer Normalization)
-python train.py --config C4 --epochs 80 --output_dir ../outputs --checkpoint_dir ../checkpoints
-
-# Train C5 (Byte Latent Transformer - Token-Free)
-python train.py --config C5 --epochs 80 --output_dir ../outputs --checkpoint_dir ../checkpoints
+python train.py --config all --epochs 80 --output_dir ../outputs --checkpoint_dir ../checkpoints   # C1 to C5
 ```
 
-### Key Command-Line Flags:
-* `--config`: Configuration to train (`C1`, `C2`, `C3`, `C4`, `C5`, or `all`).
-* `--epochs`: Total training epochs (default: `80`).
-* `--batch_size`: Batch size (default: `32`).
-* `--lr`: Peak learning rate for Noam schedule (default: `1e-3`).
-* `--chunk_size`: Segment length in bytes (default: `192`).
-* `--output_dir`: Path where plots and `final_comparison.json` are written.
-* `--checkpoint_dir`: Path where model `.pt` files are stored.
+Flags: `--config` (`C1` to `C5`, or `all`), `--epochs` (default 80), `--batch_size` (default 32), `--lr` (peak learning rate of the Noam schedule, default 1e-3), `--chunk_size` (segment length in bytes, default 192), `--output_dir` (plots and `final_comparison.json`), `--checkpoint_dir` (model files).
 
----
+Plots, training logs and `final_comparison.json` from the final runs are in `outputs/`. Checkpoints for all five configurations are on [Hugging Face](https://huggingface.co/Sami-on-hugging-face/transformer-from-scratch), and the training runs are on [WandB](https://wandb.ai/m-sami-pune-vellore-institute-of-technology/anlp-assignment1).
 
-## 7. Experimental Results
+## Results
 
-Evaluated on the held-out test partition using greedy autoregressive decoding:
+Held-out test set, greedy decoding:
 
-| Config | Loss $\downarrow$ | Token/Byte Acc $\uparrow$ | Bit Acc $\uparrow$ | Seq Acc $\uparrow$ | BLEU $\uparrow$ | ROUGE-L $\uparrow$ | Lev Dist $\downarrow$ | Peak VRAM $\downarrow$ | Sec/Epoch $\downarrow$ |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **C1 (Base)** | 0.1769 | 96.30% | 88.08% | 22.00% | 85.58 | 0.9429 | 3.64 | 4,623 MB | 14.29s |
-| **C2 (RoPE)** | **0.0584** | **99.54%** | 98.50% | **86.00%** | **98.77** | **0.9952** | **0.24** | 4,625 MB | 13.50s |
-| **C3 (GQA)** | 0.1841 | 96.10% | 89.28% | 22.00% | 85.45 | 0.9370 | 3.71 | 4,615 MB | **13.34s** |
-| **C4 (RMSNorm)**| 0.2871 | 93.09% | 81.14% | 5.00% | 74.77 | 0.8873 | 9.95 | 4,365 MB | 14.04s |
-| **C5 (BLT)** | 0.1196 | 98.35% | **99.44%** | 8.00% | 79.88 | 0.9170 | 3.10 | **2,567 MB** | 14.47s |
+| Config | Loss | Token/byte acc | Bit acc | Exact sentences | BLEU | ROUGE-L | Levenshtein | Peak VRAM | Time per epoch |
+|---|---|---|---|---|---|---|---|---|---|
+| C1 (base) | 0.177 | 96.3% | 88.1% | 22% | 85.6 | 0.943 | 3.64 | 4,623 MB | 14.3 s |
+| C2 (RoPE) | 0.058 | 99.5% | 98.5% | 86% | 98.8 | 0.995 | 0.24 | 4,625 MB | 13.5 s |
+| C3 (GQA) | 0.184 | 96.1% | 89.3% | 22% | 85.5 | 0.937 | 3.71 | 4,615 MB | 13.3 s |
+| C4 (RMSNorm) | 0.287 | 93.1% | 81.1% | 5% | 74.8 | 0.887 | 9.95 | 4,365 MB | 14.0 s |
+| C5 (BLT) | 0.120 | 98.4% | 99.4% | 8% | 79.9 | 0.917 | 3.10 | 2,567 MB | 14.5 s |
 
-### Core Findings:
-1. **RoPE (C2)** solves cross-attention monotonic position tracking, achieving **86.00% exact whole-sequence reconstruction**.
-2. **BLT (C5)** eliminates subword quantization noise, achieving the highest **bit accuracy (99.44%)** while slashing peak GPU memory by **44.5%**.
-3. **GQA (C3)** cuts KV projection parameters by 50% and provides the fastest throughput (**13.34s/epoch**) with near-zero accuracy drop.
-4. **LayerNorm (C1)** outperforms **RMSNorm (C4)** due to essential mean-centering on zero-mean balanced binary bitstreams.
+- RoPE is the clear winner: 86% of test sentences come out exactly right, against 22% for the base model.
+- BLT has the highest bit accuracy (99.4%) and uses 44% less GPU memory, but gets few sentences exactly right (8%).
+- Grouped-query attention matches the base model with half the key/value projection parameters, and is the fastest per epoch.
+- RMSNorm does worst. The report argues that LayerNorm's mean-centering helps on these balanced 0/1 inputs.
